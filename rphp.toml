@@ -1,0 +1,29 @@
+# rphp example configuration (wireframe — phases 3–5 use these keys)
+
+[server]
+listen = "0.0.0.0:8080"
+workers = 4
+max_queue = 1024
+request_timeout_ms = 30000
+max_body_size = "10M"
+max_requests_per_worker = 10000
+max_worker_memory_mb = 256
+
+[docroot]
+root = "./public"
+index = "index.php"
+static_dir = "static"
+
+[compression]
+gzip = true
+brotli = true
+
+[tls]
+enabled = false
+cert = "cert.pem"
+key = "key.pem"
+
+[cache]
+enabled = true
+ttl_seconds = 60
+max_mb = 64

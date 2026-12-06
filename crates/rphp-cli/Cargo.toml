@@ -1,0 +1,21 @@
+[package]
+name = "rphp-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rphp"
+path = "src/main.rs"
+
+[dependencies]
+rphp-config = { path = "../rphp-config" }
+rphp-core = { path = "../rphp-core" }
+rphp-http = { path = "../rphp-http" }
+rphp-php = { path = "../rphp-php" }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["full", "macros", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+libc = "0.2"

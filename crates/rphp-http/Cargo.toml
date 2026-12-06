@@ -1,0 +1,37 @@
+[package]
+name = "rphp-http"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "HTTP serving for rphp (hyper, static files, TLS, compression)"
+
+[dependencies]
+rphp-php = { path = "../rphp-php" }
+rphp-core = { path = "../rphp-core" }
+tokio = { version = "1", features = ["full"] }
+hyper = { version = "1", features = ["http1", "http2", "server"] }
+hyper-util = { version = "0.1", features = ["server-auto", "http1", "http2", "tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+futures-util = "0.3"
+tracing = "0.1"
+thiserror.workspace = true
+http = "1"
+mime_guess = "2"
+percent-encoding = "2"
+flate2 = "1"
+brotli = "7"
+rustls = { version = "0.23", features = ["ring"] }
+rustls-pemfile = "2"
+tokio-rustls = "0.26"
+httpdate = "1"
+
+[dev-dependencies]
+reqwest = { version = "0.12", features = ["json", "http2", "rustls-tls", "multipart"], default-features = false }
+serde_json = "1"
+tokio = { version = "1", features = ["full", "macros"] }
+md5 = "0.7"
+rcgen = "0.13"
+flate2 = "1"
+brotli = "7"
